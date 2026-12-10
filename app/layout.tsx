@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Link from "next/link";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -23,7 +24,37 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col bg-white">
+        <header className="relative h-15 items-center bg-[#000000]">
+          <Link
+            href="/"
+            className="absolute left-1/2 top-3 -translate-x-1/2 text-xl font-semibold text-white"
+          >
+            Indira Routing
+          </Link>
+        </header>
+        <div className="flex flex-1 flex-col bg-white">
+          <nav className="flex items-start gap-2 px-4 pt-2 py-2 font-extrabold text-black">
+            <Link
+              href="/"
+              className="self-start rounded-xl border border-white/70 bg-white/40 px-3 py-1.5 shadow-md
+               shadow-black/10 transition duration-200 hover:bg-white/65 hover:shadow-lg"
+            >
+              HOME
+            </Link>
+            <Link
+              href="/produk"
+              className="self-start rounded-xl border border-white/70 bg-white/40 px-3 py-1.5 shadow-md
+               shadow-black/10 transition duration-200 hover:bg-white/65 hover:shadow-lg"
+            >
+              PRODUK
+            </Link>
+          </nav>
+          <main className="w-full flex-1 font-sans">
+            {children}
+          </main>
+        </div>
+    </body>
     </html>
   );
 }
